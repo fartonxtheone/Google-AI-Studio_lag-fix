@@ -1,39 +1,35 @@
 (() => {
   const KEEP_COUNT = 3;
 
+  if (document.getElementById('lag-fixer-btn')) return;
+
   const btn = document.createElement('button');
   btn.id = 'lag-fixer-btn';
-  btn.textContent = `⚡ Unload old (keep ${KEEP_COUNT})`;
+  btn.textContent = `⚡ Hide old (keep ${KEEP_COUNT})`;
 
-  let detachedTurns = [];
-  let parentContainer = null;
+  let hiddenTurns = [];
 
   btn.addEventListener('click', () => {
-    if (detachedTurns.length === 0) {
+    if (hiddenTurns.length === 0) {
       const turns = Array.from(document.querySelectorAll('ms-chat-turn'));
       if (turns.length <= KEEP_COUNT) {
-        alert(`There are ${KEEP_COUNT} or fewer messages in the chat — nothing to unload.`);
+        alert(`В чате ${KEEP_COUNT} или меньше сообщений — скрывать нечего.`);
         return;
       }
 
-      parentContainer = turns[0].parentElement;
       const toHide = turns.slice(0, turns.length - KEEP_COUNT);
-
       toHide.forEach(turn => {
-        detachedTurns.push(turn);
-        turn.remove();
+        turn.classList.add('lag-fixer-hidden');
+        hiddenTurns.push(turn);
       });
 
-      btn.textContent = `👁 Restore hidden (${detachedTurns.length})`;
+      btn.textContent = `👁 Restore hidden (${hiddenTurns.length})`;
     } else {
-      if (parentContainer) {
-        const firstVisible = parentContainer.querySelector('ms-chat-turn');
-        detachedTurns.forEach(turn => {
-          parentContainer.insertBefore(turn, firstVisible);
-        });
-      }
-      detachedTurns = [];
-      btn.textContent = `⚡ Unload old (keep ${KEEP_COUNT})`;
+      hiddenTurns.forEach(turn => {
+        turn.classList.remove('lag-fixer-hidden');
+      });
+      hiddenTurns = [];
+      btn.textContent = `⚡ Hide old (keep ${KEEP_COUNT})`;
     }
   });
 

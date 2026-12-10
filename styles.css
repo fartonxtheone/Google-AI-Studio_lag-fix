@@ -4,6 +4,10 @@ ms-prompt-input * {
   animation: none !important;
 }
 
+.lag-fixer-hidden {
+  display: none !important;
+}
+
 #lag-fixer-btn {
   position: fixed;
   bottom: 20px;
