@@ -1,6 +1,6 @@
-# AI Studio Lag Fixer
+# Google AI Studio Lag Fix
 
-A lightweight, zero-dependency browser extension (Manifest V3) built to eliminate UI lag, typing delays, and browser freezes in **Google AI Studio** during long conversations (200k+ tokens).
+Lightweight and zero-dependency browser extension (Manifest V3) built to eliminate UI lag, typing delays, and browser freezes in **Google AI Studio** during long conversations (200k+ tokens).
 
 ## Why This Exists
 Google AI Studio runs on Angular and keeps every message node (`ms-chat-turn`) mounted in the active DOM tree. Once a conversation grows past a few dozen turns or reaches hundreds of thousands of tokens, every keystroke triggers expensive layout recalculations and style reflows.
@@ -20,3 +20,5 @@ Google AI Studio runs on Angular and keeps every message node (`ms-chat-turn`) m
 ├── styles.css      # Floating button styling and animation overrides
 ├── LICENSE         # Open-source license file
 └── README.md       # Documentation
+```
+*The formatting and appearance of the description have been improved using AI
