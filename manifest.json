@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "AI Studio Lag Fixer",
+  "version": "1.2",
+  "description": "Detaches older chat turns from the DOM in Google AI Studio to eliminate UI lag in long conversations.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "aistudio-lag-fixer@local"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://google.com*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+ms-chat-turn *,
+ms-prompt-input * {
+  transition: none !important;
+  animation: none !important;
+}
+
+#lag-fixer-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  padding: 8px 14px;
+  background: #1e1f20;
+  color: #e3e3e3;
+  border: 1px solid #444746;
+  border-radius: 20px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+#lag-fixer-btn:hover {
+  background: #2d2f31;
+}
