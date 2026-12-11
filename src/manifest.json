@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Studio Lag Fix",
+  "version": "1.1.0",
+  "description": "Hides older chat turns in Google AI Studio to eliminate UI lag in long conversations.",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ai-studio-lag-fix@fartonxtheone",
+      "strict_min_version": "109.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "113.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://aistudio.google.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

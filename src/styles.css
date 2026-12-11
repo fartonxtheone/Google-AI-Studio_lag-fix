@@ -1,0 +1,99 @@
+/* Disable heavy animations inside chat turns and input box */
+ms-chat-turn *,
+ms-prompt-input * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.lag-fix-hidden {
+  display: none !important;
+}
+
+/* Floating control pill */
+#lf-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(30, 31, 32, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e3e3e3;
+  border: 1px solid #444746;
+  border-radius: 24px;
+  font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+#lf-panel button {
+  background: transparent;
+  color: #e3e3e3;
+  border: none;
+  border-radius: 16px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s ease;
+}
+
+#lf-panel button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#lf-panel button.lf-active {
+  background: #8ab4f8;
+  color: #041e49;
+  font-weight: 600;
+}
+
+#lf-count-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 2px 4px;
+}
+
+#lf-count-box button {
+  padding: 2px 8px;
+  font-weight: bold;
+}
+
+#lf-count-val {
+  min-width: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimized state */
+#lf-panel.lf-minimized .lf-hideable {
+  display: none;
+}
+
+#lf-panel.lf-minimized {
+  padding: 6px;
+}
+
+/* Mobile adaptation (Android / iOS) */
+@media (max-width: 640px) {
+  #lf-panel {
+    bottom: auto;
+    top: 58px;
+    right: 12px;
+    padding: 4px 8px;
+  }
+
+  #lf-panel button {
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+}
