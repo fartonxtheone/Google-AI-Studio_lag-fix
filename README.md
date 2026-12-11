@@ -39,7 +39,7 @@ Download the latest release files from the [Releases](../../releases) page.
 ### iOS / iPadOS (Safari)
 1. Install the free **Userscripts** (or **Stay**) extension from the App Store.
 2. Download `ai-studio-lag-fix.user.js` and place it into your Userscripts folder in the **Files** app.
-3. Enable the extension in **Settings → Safari → Extensions** and allow access to `google.com`.
+3. Enable the extension in **Settings → Safari → Extensions** and allow access to `aistudio.google.com`.
 
 ---
 

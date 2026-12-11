@@ -23,10 +23,10 @@ $userJsPath = "dist\$slug.user.js"
 $userScriptHeader = @"
 // ==UserScript==
 // @name         $($manifest.name)
-// @namespace    https://github.com
+// @namespace    https://github.com/fartonxtheone/Google-AI-Studio_lag-fix
 // @version      $version
 // @description  $($manifest.description)
-// @match        https://google.com*
+// @match        https://aistudio.google.com/*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
