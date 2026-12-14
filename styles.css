@@ -1,0 +1,147 @@
+/* Reduce decorative animation work in chat turns and the prompt editor. */
+ms-chat-turn *,
+ms-prompt-input * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Skip rendering of older turns while retaining an estimated scroll footprint. */
+ms-chat-turn.lag-fix-hidden {
+  content-visibility: hidden !important;
+  contain-intrinsic-size: auto 120px !important;
+}
+
+/* Floating control panel. Position is selected by a class set in content.js. */
+#lf-panel {
+  position: fixed;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100vw - 24px);
+  padding: 5px 9px;
+  border: 1px solid #444746;
+  border-radius: 24px;
+  background: rgba(30, 31, 32, 0.94);
+  color: #e3e3e3;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  font-family: 'Google Sans', Roboto, 'Noto Sans', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.25;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#lf-panel.lf-pos-br { right: 20px; bottom: 20px; }
+#lf-panel.lf-pos-bl { bottom: 20px; left: 20px; }
+#lf-panel.lf-pos-tr { top: 64px; right: 20px; }
+
+@media (prefers-color-scheme: light) {
+  #lf-panel {
+    border-color: #dadce0;
+    background: rgba(248, 249, 250, 0.96);
+    color: #1f1f1f;
+    box-shadow: 0 2px 8px rgba(60, 64, 67, 0.2);
+  }
+}
+
+#lf-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#lf-panel button:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+#lf-panel button:disabled {
+  cursor: default;
+}
+
+#lf-panel.lf-script-wide button {
+  padding-right: 13px;
+  padding-left: 13px;
+  letter-spacing: 0.01em;
+}
+
+#lf-panel.lf-script-tall {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  line-height: 1.48;
+}
+
+#lf-panel.lf-script-tall button {
+  min-height: 32px;
+  padding: 6px 11px;
+}
+
+#lf-panel[dir="rtl"] { line-height: 1.4; }
+
+#lf-panel button:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.16);
+}
+
+#lf-panel button.lf-active {
+  background: #8ab4f8;
+  color: #041e49;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: light) {
+  #lf-panel button.lf-active {
+    background: #1a73e8;
+    color: #ffffff;
+  }
+}
+
+#lf-count-box {
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.12);
+  padding: 1px 3px;
+}
+
+#lf-count-box button { min-width: 26px; padding: 3px 6px; }
+
+#lf-count-val {
+  min-width: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+#lf-panel.lf-minimized .lf-hideable { display: none; }
+#lf-panel.lf-minimized { padding: 5px; }
+
+@media (max-width: 640px) {
+  #lf-panel {
+    gap: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  #lf-panel.lf-pos-br { right: 12px; bottom: 12px; }
+  #lf-panel.lf-pos-bl { bottom: 12px; left: 12px; }
+  #lf-panel.lf-pos-tr { top: 58px; right: 12px; }
+
+  #lf-panel button {
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+}

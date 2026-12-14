@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Studio Lag Fix — Settings</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --fg: #1f1f1f;
+      --border: #dadce0;
+      --sub: #5f6368;
+      --input-bg: #f8f9fa;
+      --focus: #1a73e8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #1e1f20;
+        --fg: #e3e3e3;
+        --border: #444746;
+        --sub: #9aa0a6;
+        --input-bg: #282a2c;
+        --focus: #8ab4f8;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.5 'Google Sans', Roboto, 'Noto Sans', system-ui, sans-serif;
+    }
+
+    main { max-width: 520px; margin: 0 auto; }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    label { font-weight: 600; }
+
+    select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--fg);
+      font: inherit;
+    }
+
+    select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .hint {
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--sub);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI Studio Lag Fix</h1>
+
+    <div class="row">
+      <label id="lbl-lang" for="sel-lang">Interface language</label>
+      <select id="sel-lang" autocomplete="off"></select>
+    </div>
+
+    <div class="row">
+      <label id="lbl-pos" for="sel-pos">Panel position</label>
+      <select id="sel-pos" autocomplete="off">
+        <option value="br" id="opt-br">Bottom Right</option>
+        <option value="bl" id="opt-bl">Bottom Left</option>
+        <option value="tr" id="opt-tr">Top Right</option>
+      </select>
+    </div>
+
+    <div class="hint" id="lbl-hint">Shortcut: Alt + H to toggle</div>
+  </main>
+
+  <script src="locales.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
